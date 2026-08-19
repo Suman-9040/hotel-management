@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — HotelManager</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="admin">
+  <header id="navbar"></header>
+
+  <main>
+    <div class="justify-between">
+      <h1>Admin Dashboard</h1>
+      <a class="btn btn-dark" href="/reports.html">View Reports</a>
+    </div>
+    <p class="text-muted">Manage hotels, rooms, bookings and customer accounts.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="hotels">Hotels</button>
+      <button class="tab-btn" data-tab="rooms">Rooms</button>
+      <button class="tab-btn" data-tab="bookings">Bookings</button>
+      <button class="tab-btn" data-tab="customers">Customers</button>
+    </div>
+
+    <!-- Hotels -->
+    <div class="tab-panel active" id="panel-hotels">
+      <div class="justify-between mb-2">
+        <h3 class="mb-0">Hotels</h3>
+        <button class="btn btn-primary btn-sm" id="addHotelBtn">+ Add Hotel</button>
+      </div>
+      <div id="hotelsWrap"><div class="text-muted">Loading…</div></div>
+    </div>
+
+    <!-- Rooms -->
+    <div class="tab-panel" id="panel-rooms">
+      <div class="flex mb-2">
+        <div class="field" style="min-width:240px;">
+          <label for="roomHotelSelect">Select hotel</label>
+          <select id="roomHotelSelect"><option value="">Loading hotels…</option></select>
+        </div>
+        <button class="btn btn-primary btn-sm" id="addRoomBtn" style="margin-top:22px;">+ Add Room</button>
+      </div>
+      <div id="roomsWrap"><div class="text-muted">Select a hotel to see its rooms.</div></div>
+    </div>
+
+    <!-- Bookings -->
+    <div class="tab-panel" id="panel-bookings">
+      <div class="flex mb-2">
+        <div class="field">
+          <label for="bookingStatus">Status</label>
+          <select id="bookingStatus">
+            <option value="">All statuses</option>
+            <option>Pending</option>
+            <option>Confirmed</option>
+            <option>CheckedIn</option>
+            <option>CheckedOut</option>
+            <option>Cancelled</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bookingSearch">Search guest or hotel</label>
+          <input type="text" id="bookingSearch" placeholder="Name / email / hotel" />
+        </div>
+        <button class="btn btn-dark btn-sm" id="filterBookingsBtn" style="margin-top:22px;">Apply</button>
+      </div>
+      <div id="bookingsWrap"><div class="text-muted">Loading…</div></div>
+    </div>
+
+    <!-- Customers -->
+    <div class="tab-panel" id="panel-customers">
+      <div class="flex mb-2">
+        <div class="field">
+          <label for="customerSearch">Search customers</label>
+          <input type="text" id="customerSearch" placeholder="Name / email / phone" />
+        </div>
+        <button class="btn btn-dark btn-sm" id="searchCustomersBtn" style="margin-top:22px;">Search</button>
+      </div>
+      <div id="customersWrap"><div class="text-muted">Loading…</div></div>
+    </div>
+  </main>
+
+  <footer class="footer"><div>HotelManager — Hotel Management System demo.</div></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

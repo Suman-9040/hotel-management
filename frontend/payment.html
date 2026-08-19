@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment — HotelManager</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="hotels">
+  <header id="navbar"></header>
+
+  <main>
+    <div class="layout-split" style="grid-template-columns:380px 1fr;">
+      <aside>
+        <div class="summary-box" id="summaryBox">
+          <h3 style="color:#fff;">Payment Summary</h3>
+          <div id="summaryContent" class="text-muted">Loading…</div>
+        </div>
+      </aside>
+
+      <section>
+        <div class="section-title"><h2>Secure Payment</h2></div>
+        <div id="alertBox"></div>
+        <div class="form-card">
+          <p class="text-muted mb-2" style="font-size:0.85rem;">
+            This is a mock payment gateway for demonstration. No real money is charged.
+          </p>
+
+          <div class="field mb-2">
+            <label>Payment method</label>
+            <div class="pay-methods" id="payMethods">
+              <div class="pay-method selected" data-method="Card">Card</div>
+              <div class="pay-method" data-method="UPI">UPI</div>
+              <div class="pay-method" data-method="NetBanking">NetBanking</div>
+            </div>
+          </div>
+
+          <div id="methodFields" class="grid grid-2"></div>
+
+          <div class="field mb-2 mt-2">
+            <label class="flex" style="gap:8px; align-items:center;">
+              <input type="checkbox" id="simulateFail" style="width:auto;" />
+              Simulate a failed payment (for testing)
+            </label>
+          </div>
+
+          <button id="payBtn" class="btn btn-primary btn-block mt-2">Pay Now</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer"><div>HotelManager — Hotel Management System demo.</div></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/payment.js"></script>
+</body>
+</html>

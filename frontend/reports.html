@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports — HotelManager</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="admin">
+  <header id="navbar"></header>
+
+  <main>
+    <div class="justify-between">
+      <div>
+        <h1>Reports &amp; Analytics</h1>
+        <p class="text-muted mb-0">Revenue, occupancy and performance insights.</p>
+      </div>
+      <a class="btn btn-dark" href="/admin-dashboard.html">Back to Dashboard</a>
+    </div>
+
+    <div class="card mt-3 mb-3" style="padding:20px;">
+      <div class="search-form" style="grid-template-columns:1fr 1fr auto;">
+        <div class="field">
+          <label for="fromDate">From</label>
+          <input type="date" id="fromDate" />
+        </div>
+        <div class="field">
+          <label for="toDate">To</label>
+          <input type="date" id="toDate" />
+        </div>
+        <button id="applyBtn" class="btn btn-primary">Generate Report</button>
+      </div>
+    </div>
+
+    <div id="reportContent"><div class="text-muted">Loading report…</div></div>
+  </main>
+
+  <footer class="footer"><div>HotelManager — Hotel Management System demo.</div></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/reports.js"></script>
+</body>
+</html>

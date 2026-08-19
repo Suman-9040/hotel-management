@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Room Details — HotelManager</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="hotels">
+  <header id="navbar"></header>
+
+  <main>
+    <a href="/hotels.html" class="text-muted" style="font-size:0.9rem;">&larr; Back to hotels</a>
+
+    <!-- Hotel header -->
+    <div id="hotelHeader" class="mt-2"></div>
+
+    <!-- Availability check bar -->
+    <div class="card mt-3" style="padding:20px;">
+      <div class="search-form" style="grid-template-columns:1fr 1fr 1fr auto;">
+        <div class="field">
+          <label for="checkIn">Check-in</label>
+          <input type="date" id="checkIn" min="" />
+        </div>
+        <div class="field">
+          <label for="checkOut">Check-out</label>
+          <input type="date" id="checkOut" min="" />
+        </div>
+        <div class="field">
+          <label for="guests">Guests</label>
+          <select id="guests">
+            <option value="1">1 guest</option>
+            <option value="2">2 guests</option>
+            <option value="3">3 guests</option>
+            <option value="4">4+ guests</option>
+          </select>
+        </div>
+        <button id="checkBtn" class="btn btn-primary">Check Availability</button>
+      </div>
+      <div id="availMsg" class="mt-2"></div>
+    </div>
+
+    <!-- Rooms -->
+    <div class="section-title mt-3">
+      <h2>Available Rooms</h2>
+      <span class="text-muted" id="roomCount"></span>
+    </div>
+    <div id="roomsGrid" class="grid grid-3">
+      <div class="text-muted">Loading rooms…</div>
+    </div>
+
+    <!-- Reviews -->
+    <div class="section-title mt-3">
+      <h2>Guest Reviews</h2>
+      <span class="text-muted" id="reviewSummary"></span>
+    </div>
+    <div id="reviewsList" class="grid"></div>
+  </main>
+
+  <footer class="footer"><div>HotelManager — Hotel Management System demo.</div></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/room-details.js"></script>
+</body>
+</html>

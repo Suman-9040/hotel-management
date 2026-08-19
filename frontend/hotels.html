@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search Hotels — HotelManager</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="hotels">
+  <header id="navbar"></header>
+
+  <main>
+    <div class="section-title">
+      <h2>Explore Hotels</h2>
+      <span class="text-muted">Search by city, price or star rating</span>
+    </div>
+
+    <div class="layout-split">
+      <aside class="sidebar">
+        <h3>Filters</h3>
+        <form id="filterForm">
+          <div class="field">
+            <label for="city">City</label>
+            <input type="text" id="city" list="cityList" placeholder="All cities" />
+            <datalist id="cityList"></datalist>
+          </div>
+          <div class="field">
+            <label for="minPrice">Min price / night</label>
+            <input type="number" id="minPrice" min="0" step="100" placeholder="Any" />
+          </div>
+          <div class="field">
+            <label for="maxPrice">Max price / night</label>
+            <input type="number" id="maxPrice" min="0" step="100" placeholder="Any" />
+          </div>
+          <div class="field">
+            <label for="starRating">Star rating</label>
+            <select id="starRating">
+              <option value="">Any</option>
+              <option value="5">5 stars</option>
+              <option value="4">4 stars</option>
+              <option value="3">3 stars</option>
+              <option value="2">2 stars</option>
+              <option value="1">1 star</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Apply Filters</button>
+          <button type="button" id="clearBtn" class="btn btn-outline btn-block mt-1">Clear</button>
+        </form>
+      </aside>
+
+      <section>
+        <div id="resultCount" class="mb-2 text-muted"></div>
+        <div id="hotelsGrid" class="grid grid-3">
+          <div class="text-muted">Loading hotels…</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer"><div>HotelManager — Hotel Management System demo.</div></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/hotels.js"></script>
+</body>
+</html>

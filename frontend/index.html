@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HotelManager — Book Your Perfect Stay</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="index">
+  <header id="navbar"></header>
+
+  <section class="hero">
+    <h1>Find &amp; book your <span class="gold">perfect stay</span></h1>
+    <p>Browse hand-picked hotels across India, compare rooms, and book instantly with secure online payment.</p>
+  </section>
+
+  <div class="search-panel">
+    <form id="quickSearchForm" class="search-form">
+      <div class="field">
+        <label for="city">City</label>
+        <input type="text" id="city" list="cityList" placeholder="e.g. Mumbai, Goa, Udaipur" />
+        <datalist id="cityList"></datalist>
+      </div>
+      <div class="field">
+        <label for="checkIn">Check-in</label>
+        <input type="date" id="checkIn" min="" />
+      </div>
+      <div class="field">
+        <label for="checkOut">Check-out</label>
+        <input type="date" id="checkOut" min="" />
+      </div>
+      <div class="field">
+        <label for="guests">Guests</label>
+        <select id="guests">
+          <option value="1">1 guest</option>
+          <option value="2" selected>2 guests</option>
+          <option value="3">3 guests</option>
+          <option value="4">4+ guests</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+  </div>
+
+  <main>
+    <div class="section-title">
+      <h2>Featured Hotels</h2>
+      <span class="text-muted">Top-rated stays from our collection</span>
+    </div>
+    <div id="featuredGrid" class="grid grid-3"><div class="text-muted">Loading hotels…</div></div>
+  </main>
+
+  <footer class="footer">
+    <div>HotelManager — Hotel Management System demo. Built with Node.js, Express &amp; MySQL.</div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>
